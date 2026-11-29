@@ -1,4 +1,4 @@
-import { Building2, Users, DoorOpen } from "lucide-react";
+import { Building2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const HomePage = () => {
@@ -18,18 +18,20 @@ const HomePage = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <Link to="/houses" className="bg-white p-6 rounded-xl border border-gray-200 hover:border-[#0058a3] shadow-xs hover:shadow-md transition group">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Link 
+          to="/houses" 
+          className="flex flex-col bg-white p-6 rounded-xl border border-gray-200 hover:border-[#0058a3] shadow-xs hover:shadow-md transition group"
+        >
           <Building2 className="w-8 h-8 text-[#0058a3] mb-4 group-hover:scale-110 transition-transform" />
           <h3 className="text-lg font-bold text-gray-900 mb-1">Hus & Byggnader</h3>
           <p className="text-sm text-gray-500">Översikt över alla dina registrerade hus och rum.</p>
         </Link>
-        <Link to="/rooms" className="bg-white p-6 rounded-xl border border-gray-200 hover:border-[#0058a3] shadow-xs hover:shadow-md transition group">
-          <DoorOpen className="w-8 h-8 text-[#0058a3] mb-4 group-hover:scale-110 transition-transform" />
-          <h3 className="text-lg font-bold text-gray-900 mb-1">Lokaler</h3>
-          <p className="text-sm text-gray-500">Skapa nya rum och administrera tillgänglighet.</p>
-        </Link>
-        <Link to="/users" className="bg-white p-6 rounded-xl border border-gray-200 hover:border-[#0058a3] shadow-xs hover:shadow-md transition group">
+
+        <Link 
+          to="/users" 
+          className="flex flex-col bg-white p-6 rounded-xl border border-gray-200 hover:border-[#0058a3] shadow-xs hover:shadow-md transition group"
+        >
           <Users className="w-8 h-8 text-[#0058a3] mb-4 group-hover:scale-110 transition-transform" />
           <h3 className="text-lg font-bold text-gray-900 mb-1">Användare</h3>
           <p className="text-sm text-gray-500">Se alla användare och byt konto snabbt och smidigt.</p>
@@ -38,4 +40,5 @@ const HomePage = () => {
     </div>
   );
 };
+
 export default HomePage;
