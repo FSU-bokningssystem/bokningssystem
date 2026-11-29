@@ -9,7 +9,6 @@ import { CreateOrganizationPage } from "./pages/CreateOrganizationPage";
 import { Routes, Route, BrowserRouter } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
 import { Navbar } from "./components/Navbar";
-import RoomPage from "./pages/RoomPage";
 import { AuthProvider } from "./context/AuthContext";
 import MyBookingsPage from "./pages/MyBookingsPage";
 import LoginPage from "./pages/LoginPage";
@@ -60,10 +59,6 @@ const App = () => {
                                     <Route
                                         path="/houses"
                                         element={<HousesPage />}
-                                    />
-                                    <Route
-                                        path="/rooms"
-                                        element={<RoomPage />}
                                     />
                                     <Route
                                         path="/create-organization"
