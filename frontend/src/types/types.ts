@@ -275,6 +275,7 @@ export interface BookingCreateData {
 	startTime: string;
 	endTime: string;
 	ownerId: number;
+	participantIds: number[];
 }
 
 export interface BookingEditData {
@@ -297,6 +298,11 @@ export interface UserOrgBookings {
 export interface BookingModalProps {
 	onClose: () => void;
 	submitData: (values: BookingCreateData) => void;
+	initialHouseId?: number;
+	initialRoomNumber?: string;
+	initialRoomName?: string;
+	initialStartTime?: string;
+	initialEndTime?: string;
 }
 
 export interface BookingEditModalProps {
