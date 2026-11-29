@@ -44,7 +44,11 @@ const BookingModal = ({
             ? initialStartTime
             : minDateTime(),
     );
-    const [endTime, setEndTime] = useState("");
+    const [endTime, setEndTime] = useState(
+        initialEndTime && initialEndTime >= minDateTime()
+            ? initialEndTime
+            : minDateTime()
+    );
     const [participants, setParticipants] = useState<OrgMember[]>([]);
 
     const handleStartTimeChange = (value: string) => {
