@@ -10,14 +10,21 @@ import { useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import ParticipantPicker from "../Booking/ParticipantPicker";
 
-const BookingModal = ({ onClose, submitData }: BookingModalProps) => {
+const BookingModal = ({ 
+    onClose, 
+    submitData,
+    initialHouseId,
+    initialRoomNumber,
+    initialStartTime,
+    initialEndTime,
+ }: BookingModalProps) => {
     const auth = useAuth();
     const { houseid, roomNbr } = useParams<{
         houseid: string;
         roomNbr: string;
     }>();
-    const houseIdNbr = Number(houseid);
-    const roomNumber = roomNbr || "";
+    const houseIdNbr = initialHouseId ?? Number(houseid);
+    const roomNumber = initialRoomNumber ?? (roomNbr || "");
 
     const dateToString = (date: Date) => {
         const pad = (num: number) => num.toString().padStart(2, "0");
@@ -32,8 +39,16 @@ const BookingModal = ({ onClose, submitData }: BookingModalProps) => {
         return dateToString(now);
     };
 
-    const [startTime, setStartTime] = useState(minDateTime());
-    const [endTime, setEndTime] = useState("");
+    const [startTime, setStartTime] = useState(
+        initialStartTime && initialStartTime >= minDateTime()
+            ? initialStartTime
+            : minDateTime(),
+    );
+    const [endTime, setEndTime] = useState(
+        initialEndTime && initialEndTime >= minDateTime()
+            ? initialEndTime
+            : minDateTime()
+    );
     const [participants, setParticipants] = useState<OrgMember[]>([]);
 
     const handleStartTimeChange = (value: string) => {

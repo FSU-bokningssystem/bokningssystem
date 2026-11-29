@@ -14,6 +14,7 @@ import MyBookingsPage from "./pages/MyBookingsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import SearchAvailableRoomsPage from "./pages/SearchAvailableRoomsPage";
 
 const App = () => {
     const ErrorFallback = ({ error, resetErrorBoundary }: any) => {
@@ -79,6 +80,10 @@ const App = () => {
                                     <Route
                                         path="/bookings"
                                         element={<MyBookingsPage />}
+                                    />
+                                    <Route
+                                        path="/search-rooms"
+                                        element={<SearchAvailableRoomsPage />}
                                     />
                                 </Route>
                             </Routes>
