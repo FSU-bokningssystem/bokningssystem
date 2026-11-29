@@ -56,6 +56,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         } catch (JwtException e) {
             // Om token har gått ut eller är ogiltig släpper vi vidare filtret utan SecurityContext.
             // SecurityConfig / JwtAuthEntryPoint returnerar då 401 Unauthorized automatiskt.
+            SecurityContextHolder.clearContext();
         }
 
         filterChain.doFilter(request, response);
