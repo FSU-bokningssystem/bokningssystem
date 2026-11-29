@@ -8,7 +8,6 @@ export const navLinks = [
     { id: "", title: "Hem" },
     { id: "users", title: "Medlemmar" },
     { id: "houses", title: "Hus" },
-    { id: "rooms", title: "Rum & Lokaler" },
     { id: "bookings", title: "Mina Bokningar" },
 ];
 
