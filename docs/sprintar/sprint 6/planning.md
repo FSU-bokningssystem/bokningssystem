@@ -1,4 +1,4 @@
-# Sprint planning: sprint N
+# Sprint planning: sprint 6
 
 <!--
   INSTRUKTION
@@ -11,61 +11,28 @@
   Det är bättre att ta in för lite och plocka in mer än att ta in för mycket.
 -->
 
-**Datum:**
-**Deltagare:**
+**Datum:** 2026-11-30
+**Deltagare:** Staffan, Axel, Anton, Johan, Jonathan
 **Product Owner denna sprint:**
-**Scrum Master denna sprint:**
+**Scrum Master denna sprint:** Staffan
 
 ## Sprintmål
 
-<!-- En mening. Vad ska vara möjligt efter sprinten som inte var det innan? -->
-
-> **Exempel:** En användare kan skapa ett hushåll och lägga till sysslor som sparas.
-
-
+Få ett system som fungerar till presentationen.
+Gå över dokumentet vi kommer att få med instruktioner till presentationen (torsdag?).
 
 ## Kapacitet
 
-<!-- Är någon borta eller har mindre tid den här veckan? -->
-
-> **Exempel:** Jonas är borta torsdag. Lina har tandläkare onsdag förmiddag.
-
-
+Jonathan jobbar tisdag. Föreläsning onsdag. Presentation på fredag. Johan bortrest på fredag, men vi andra sköter presentationen.
 
 ## Från förra retron
 
-<!-- Vilka åtgärder från förra retron tar vi med oss in i sprinten? -->
-
-> **Exempel:** PR:er ska granskas inom 24 timmar. Amir påminner på standupen.
-
--
+- Inget direkt att anmärka på där.
 
 ## Valda stories
 
-<!-- Länka issues med #nummer. Storlek: S, M eller L. -->
-
-> **Exempel:**
->
-> | Issue | Story | Storlek | Ansvarig |
-> |---|---|---|---|
-> | #3 | Skapa ett hushåll | M | Sara |
-> | #4 | Lägga till en syssla | M | Lina |
-> | #7 | Visa lista med sysslor | S | Jonas |
-> | #9 | Projektskelett och databas | M | Amir |
-
-| Issue | Story | Storlek | Ansvarig |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-
-**Totalt:** _ S, _ M, _ L
-<!-- Jämför med förra sprinten: hur mycket blev klart då? -->
+I och med att vi är inne på sluttampen så planerar vi inte in några nya grejer utan fokuserar på att få de kvarvarande klara.
 
 ## Risker och osäkerheter
 
-<!-- Något ni inte vet hur man gör? Beroenden mellan stories? -->
-
-> **Exempel:** Ingen av oss har kopplat React till ett Express-API förut. Lina och Jonas sätter sig tillsammans tisdag.
-
--
+- Vi har inte fått instruktioner till presentation än men det bör inte vara några konstigheter.

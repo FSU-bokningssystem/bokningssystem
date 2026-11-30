@@ -67,13 +67,9 @@ Allt som vi hade tänkt göra klart blev klart.
 
 > **Exempel:** Läraren frågade hur man vet vem som ska göra nästa disk. I deras kollektiv turas man om varje vecka i stället för att tilldela.
 
--
+- Kolla hur det ser ut på mobil och även utnyttja mer desktop-plats.
 -
 
 ### Ändringar i backloggen
 
-<!-- Nya stories, ändrad prioritet, stories som tagits bort. Länka issues. -->
-
-> **Exempel:** Ny story #15 "Turordning per vecka" som Must. "Tilldela en syssla" (#5) sänks till Should.
-
--
+- I och med att detta är sista veckan i projektet så väljer vi att inte lägga till något i backloggen utan att låta de som känner sig manade göra diverse finputs.
