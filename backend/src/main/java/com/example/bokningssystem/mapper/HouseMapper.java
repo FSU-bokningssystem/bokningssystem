@@ -38,7 +38,7 @@ public class HouseMapper {
     }
 
     public HouseShortResponseDTO toHouseShortResponseDTO (House house) {
-        return new HouseShortResponseDTO(house.getId(), house.getName(), house.getStreet(), house.getStreetNumber(), house.getZipcode(), house.getCity(), house.getOrganization().getName(), house.getTimeZone());
+        return new HouseShortResponseDTO(house.getId(), house.getName(), house.getStreet(), house.getStreetNumber(), house.getZipcode(), house.getCity(), house.getState(), house.getCountry(), house.getOrganization().getName(), house.getTimeZone());
     }
 
     public HouseWithRoomsResponseDTO toHouseWithRoomsResponseDTO (House house) {
@@ -53,6 +53,8 @@ public class HouseMapper {
                 house.getStreetNumber(),
                 house.getZipcode(),
                 house.getCity(),
+                house.getState(),
+                house.getCountry(),
                 house.getOrganization().getName(),
                 house.getTimeZone(),
                 rooms);
@@ -74,6 +76,8 @@ public class HouseMapper {
                 house.getStreetNumber(),
                 house.getZipcode(),
                 house.getCity(),
+                house.getState(),
+                house.getCountry(),
                 house.getTimeZone(),
                 house.getOrganization().getId(),
                 house.getOrganization().getName(),
@@ -96,6 +100,8 @@ public class HouseMapper {
                 dto.streetNumber(),
                 dto.zipCode(),
                 dto.city(),
+                dto.state(),
+                dto.country(),
                 org,
                 dto.timeZone()
         );

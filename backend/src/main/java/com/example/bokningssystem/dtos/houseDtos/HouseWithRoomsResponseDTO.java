@@ -11,6 +11,8 @@ public record HouseWithRoomsResponseDTO(
         String streetNumber,
         String zipCode,
         String city,
+        String state,
+        String country,
         String organizationName,
         String timeZone,
         List<RoomResponseDTO> rooms
