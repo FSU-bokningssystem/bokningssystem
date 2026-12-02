@@ -7,7 +7,7 @@ import type { OrgMember } from "../../types";
 const EMPTY_MEMBERS: OrgMember[] = [];
 
 interface ManageHouseOwnersPanelProps {
-	orgId: number | undefined;
+	orgId: number;
 	owners: OrgMember[];
 	addOwner: (owner: OrgMember) => void;
 	removeOwner: (owner: OrgMember) => void;
