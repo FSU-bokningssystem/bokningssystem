@@ -18,14 +18,16 @@ import { postToApi } from "../../api/postData";
 const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 	const auth = useAuth();
 	const queryClient = useQueryClient();
+	const orgId = auth.activeOrganization?.id as number;
 
-	const [orgId, setOrgId] = useState<number | undefined>(
+	//Ersätt deklarationen med orgId ovan med att göra en state om/när admin åter ska ha tillgång.
+	/* 	const [orgId, setOrgId] = useState<number | undefined>(
 		auth.userRole === "ADMIN" ? undefined : auth.activeOrganization?.id,
 	);
 	const updateOrgId = (id: number) => {
 		setOrgId(id);
 		queryClient.invalidateQueries({ queryKey: ["organizations"] });
-	};
+	}; */
 	//Skapa en state som innehåller husets blivande ägare.
 	const [owners, setOwners] = useState<OrgMember[]>([]);
 
@@ -51,7 +53,7 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 		Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Stockholm";
 
 	//Hämtar organisationslista, returnerar Loadingspinner medan det pågår och ger felmeddelande om det misslyckas.
-	const {
+	/* const {
 		data: organizationlist,
 		isLoading,
 		error,
@@ -62,18 +64,19 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 
 	if (isLoading) return <LoadingSpinner />;
 	if (error)
-		return <p className="text-red-600">Ett fel uppstod: {error.message}</p>;
+		return <p className="text-red-600">Ett fel uppstod: {error.message}</p>; */
 
 	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
 		const formData = new FormData(e.currentTarget);
-		if (orgId === undefined || Number.isNaN(orgId)) {
+		/* 		if (orgId === undefined || Number.isNaN(orgId)) {
 			alert("Du måste välja en organisation!");
 			return;
-		}
+		} */
 		setUpdating(true);
 
+		// Om/när vi lägger tillbaka möjligheten att lägga till hus i godtycklig organisation som admin, ändra till organizationId: orgId
 		const values: HouseFormValues = {
 			name: formData.get("name") as string,
 			street: formData.get("streetName") as string,
@@ -84,7 +87,7 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 				formData.get("state") === "" ? null : (formData.get("state") as string),
 			country: formData.get("country") as string,
 			timeZone: formData.get("timeZone") as string,
-			organizationId: orgId,
+			organizationId: auth.activeOrganization?.id as number,
 			ownerIds: owners.map((owner) => owner.userId),
 		};
 		try {
@@ -119,7 +122,7 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 					</button>
 				</div>
 				<form onSubmit={handleSubmit} className="mt-4 space-y-4">
-					{auth.userRole === "ADMIN" && (
+					{/* 					{auth.userRole === "ADMIN" && (
 						<div>
 							<label
 								htmlFor="organisation"
@@ -138,7 +141,7 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 								))}
 							</select>
 						</div>
-					)}
+					)} */}
 					<div>
 						<label
 							htmlFor="name"
@@ -265,6 +268,9 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 							<TimeZoneList />
 						</select>
 					</div>
+					{
+						// Lägg till orgId={orgId} om/när admin-tillgång återaktiveras.
+					}
 					<ManageHouseOwnersPanel
 						orgId={orgId}
 						owners={owners}
