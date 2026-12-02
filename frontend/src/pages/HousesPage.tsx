@@ -7,42 +7,48 @@ import { useAuth } from "../context/AuthContext";
 import AddHouseButton from "../components/House/AddHouseButton";
 
 const HousesPage = () => {
-  const auth = useAuth();
-  const { activeOrganization } = auth;
-  const orgHouseIds = new Set(activeOrganization?.houses.map((h) => h.id) ?? []);
-  
-  const {
-	data: houselist,
-	isLoading,
-	error,
-  } = useQuery({
-	  queryKey: ["houses"],
-	  queryFn: () => fetchFromApi<houseData[]>("house"),
-  });
+	const auth = useAuth();
+	const { activeOrganization } = auth;
+	const orgHouseIds = new Set(
+		activeOrganization?.houses.map((h) => h.id) ?? [],
+	);
 
-  const filteredHouses = houselist?.filter((house) => orgHouseIds.has(house.id)) || [];
+	const {
+		data: houselist,
+		isLoading,
+		error,
+	} = useQuery({
+		queryKey: ["houses"],
+		queryFn: () => fetchFromApi<houseData[]>("house"),
+	});
 
-  if (isLoading) return <LoadingSpinner />;
-  if (error) return <p className="text-red-600">Ett fel uppstod: {error.message}</p>;
-  if (activeOrganization === null) {
-    return (
-      <h1 className="text-xl font-bold text-gray-900">
-        Du saknar medlemskap i en organisation och kan därför inte se några hus.
-      </h1>
-    );
-  }
+	const filteredHouses =
+		houselist?.filter((house) => orgHouseIds.has(house.id)) || [];
+
+	if (isLoading) return <LoadingSpinner />;
+	if (error)
+		return <p className="text-red-600">Ett fel uppstod: {error.message}</p>;
+	if (activeOrganization === null) {
+		return (
+			<h1 className="text-xl font-bold text-gray-900">
+				Du saknar medlemskap i en organisation och kan därför inte se några hus.
+			</h1>
+		);
+	}
 
 	const canAddHouse = () => {
-		const isAdmin = auth.userRole === "ADMIN";
+		// Tar bort isAdmin-delen av funktionen tillfälligt då det skapar konflikter med rättigheter i backend.
+		// const isAdmin = auth.userRole === "ADMIN";
 		const roleInActiveOrg = auth.userOrganizations.find(
 			(org) => org.id === auth.activeOrganization?.id,
 		)?.memberRole;
-		const isOrgOwnerorAdmin =
+		/* 		const isOrgOwnerorAdmin =
 			roleInActiveOrg === "OWNER" || roleInActiveOrg === "ADMIN";
-		return isAdmin || isOrgOwnerorAdmin;
+ 		return isAdmin || isOrgOwnerorAdmin; */
+		return roleInActiveOrg === "OWNER";
 	};
 
-  return (
+	return (
 		<div className="space-y-6">
 			{/* Topprad: Rubrik till vänster, knapp till höger */}
 			<div className="flex items-start justify-between gap-4">
