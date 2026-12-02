@@ -45,7 +45,7 @@ const HousesPage = () => {
 		/* 		const isOrgOwnerorAdmin =
 			roleInActiveOrg === "OWNER" || roleInActiveOrg === "ADMIN";
  		return isAdmin || isOrgOwnerorAdmin; */
-		return roleInActiveOrg === "OWNER";
+		return roleInActiveOrg === "OWNER" || roleInActiveOrg === "ADMIN";
 	};
 
 	return (
