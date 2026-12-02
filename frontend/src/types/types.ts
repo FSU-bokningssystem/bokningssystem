@@ -140,6 +140,8 @@ export interface houseData {
 	streetnumber: string;
 	zipcode: string;
 	city: string;
+	state: string | null;
+	country: string;
 	organizationName: string;
 	timeZone: string;
 }
@@ -151,6 +153,8 @@ export interface houseWithRoomsData {
 	streetNumber: string;
 	zipCode: string;
 	city: string;
+	state: string | null;
+	country: string;
 	organizationName: string;
 	timeZone: string;
 	rooms: roomData[];
@@ -163,6 +167,8 @@ export interface HouseDetailData {
 	streetNumber: string;
 	zipCode: string;
 	city: string;
+	state: string | null;
+	country: string;
 	timeZone: string;
 	organizationId: number;
 	organizationName: string;
@@ -185,6 +191,8 @@ export interface HouseFormValues {
 	streetNumber: string;
 	zipCode: string;
 	city: string;
+	state: string | null;
+	country: string;
 	timeZone: string;
 	organizationId: number;
 	ownerIds: number[];

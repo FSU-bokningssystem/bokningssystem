@@ -7,6 +7,8 @@ public record HouseShortResponseDTO(
         String streetNumber,
         String zipCode,
         String city,
+        String state,
+        String country,
         String organizationName,
         String timeZone) {
 }

@@ -8,6 +8,8 @@ public record HouseCreationDTO(
         String streetNumber,
         String zipCode,
         String city,
+        String state,
+        String country,
         String timeZone,
         Long organizationId,
         List<Long> ownerIds

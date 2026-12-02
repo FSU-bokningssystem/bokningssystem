@@ -13,6 +13,8 @@ public record HouseDTO(
         String streetNumber,
         String zipCode,
         String city,
+        String state,
+        String country,
         String timeZone,
         Long organisationId,
         String organizationName,

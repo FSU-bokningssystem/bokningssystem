@@ -44,6 +44,15 @@ public class House {
     @Column(name = "city", nullable = false, length = 45)
     private String city;
 
+    @Size(max = 45)
+    @Column(name = "state", nullable = true, length = 45)
+    private String state;
+
+    @Size(max = 45)
+    @NotNull
+    @Column(name = "country", nullable = false, length = 45)
+    private String country;
+
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "organization_id", nullable = false)
@@ -65,12 +74,14 @@ public class House {
     public House() {
     }
 
-    public House(String name, String street, String streetNumber, String zipcode, String city, Organization organization, String timeZone) {
+    public House(String name, String street, String streetNumber, String zipcode, String city, String state, String country, Organization organization, String timeZone) {
         this.name = name;
         this.street = street;
         this.streetNumber = streetNumber;
         this.zipcode = zipcode;
         this.city = city;
+        this.state = state;
+        this.country = country;
         this.organization = organization;
         this.timeZone = timeZone;
     }
@@ -121,6 +132,22 @@ public class House {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getCountry() {
+        return country;
+    }
+
+    public void setCountry(String country) {
+        this.country = country;
     }
 
     public Organization getOrganization() {

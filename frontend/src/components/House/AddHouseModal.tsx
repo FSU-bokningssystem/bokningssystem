@@ -83,6 +83,9 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 			streetNumber: formData.get("streetNumber") as string,
 			zipCode: formData.get("zipCode") as string,
 			city: formData.get("city") as string,
+			state:
+				formData.get("state") === "" ? null : (formData.get("state") as string),
+			country: formData.get("country") as string,
 			timeZone: formData.get("timeZone") as string,
 			organizationId: auth.activeOrganization?.id as number,
 			ownerIds: owners.map((owner) => owner.userId),
@@ -216,6 +219,37 @@ const AddHouseModal = ({ onClose, finish }: HouseModalProps) => {
 								id="city"
 								className="w-full rounded-lg border border-gray-300 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 focus:border-[#0058a3] focus:ring-[#0058a3]"
 								placeholder="Bystaden"
+								required
+							/>
+						</div>
+					</div>
+					<div className="grid grid-cols-2 gap-4">
+						<div>
+							<label
+								htmlFor="state"
+								className="block text-xs font-bold text-gray-700 uppercase mb-1">
+								Delstat/provins
+							</label>
+							<input
+								type="text"
+								name="state"
+								id="state"
+								className="w-full rounded-lg border border-gray-300 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 focus:border-[#0058a3] focus:ring-[#0058a3]"
+								placeholder=""
+							/>
+						</div>
+						<div>
+							<label
+								htmlFor="country"
+								className="block text-xs font-bold text-gray-700 uppercase mb-1">
+								Land
+							</label>
+							<input
+								type="text"
+								name="country"
+								id="country"
+								className="w-full rounded-lg border border-gray-300 bg-gray-50 px-3.5 py-2 text-sm text-gray-900 focus:border-[#0058a3] focus:ring-[#0058a3]"
+								defaultValue="Sverige"
 								required
 							/>
 						</div>
