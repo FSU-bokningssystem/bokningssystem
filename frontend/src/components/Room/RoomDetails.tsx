@@ -18,6 +18,7 @@ import { putToApi } from "../../api/putData";
 import BookingModal from "./BookingModal";
 import RoomBookingDetails from "./RoomBookingDetails";
 import RoomModal from "../RoomModal";
+import { useCanManageHouse } from "../../hooks/useCanManageHouse";
 import type {
     houseWithRoomsData,
     BookingCreateData,
@@ -69,6 +70,7 @@ const RoomDetails = () => {
     };
 
     // Redigering
+    const canManage = useCanManageHouse(theHouse.id);
     const navigate = useNavigate();
     const [openEdit, setOpenEdit] = useState(false);
 
@@ -159,13 +161,15 @@ const RoomDetails = () => {
                                 </>
                             )}
                         </span>
-                        <button
-                            type="button"
-                            onClick={openEditForm}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[#0058a3] text-[#0058a3] hover:bg-blue-50 transition cursor-pointer"
-                        >
-                            <Pencil className="w-3.5 h-3.5" /> Redigera
-                        </button>
+                        {canManage && (
+                            <button
+                                type="button"
+                                onClick={openEditForm}
+                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border border-[#0058a3] text-[#0058a3] hover:bg-blue-50 transition cursor-pointer"
+                            >
+                                <Pencil className="w-3.5 h-3.5" /> Redigera
+                            </button>
+                        )}
                     </div>
                 </div>
 

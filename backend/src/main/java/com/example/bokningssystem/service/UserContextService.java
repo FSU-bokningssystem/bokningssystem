@@ -24,6 +24,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.example.bokningssystem.entities.House;
 
 import java.util.Arrays;
 import java.util.List;
@@ -123,6 +124,31 @@ public class UserContextService {
             throw new ForbiddenException("Endast systemadministratörer har behörighet att utföra denna åtgärd.");
         }
         return currentUser;
+    }
+
+    /** Kontrollerar att inloggad användare får hantera lokaler i huset:
+     *  systemadmin, husägare eller OWNER/ADMIN i husets organisation. */
+    @Transactional(readOnly = true)
+    public User requireHouseManageAccess(House house) {
+        User currentUser = getCurrentUser();
+
+        boolean isSystemAdmin = credentialRepository.findById(currentUser.getId())
+                .map(c -> "ADMIN".equalsIgnoreCase(c.getRole()))
+                .orElse(false);
+        if (isSystemAdmin) return currentUser;
+
+        boolean isHouseOwner = house.getOwners().stream()
+                .anyMatch(o -> Objects.equals(o.getId(), currentUser.getId()));
+        if (isHouseOwner) return currentUser;
+
+        boolean isOrgOwnerOrAdmin = membershipRepository
+                .findByUserIdAndOrganizationId(currentUser.getId(), house.getOrganization().getId())
+                .map(m -> m.getMemberRole() == MemberRole.OWNER || m.getMemberRole() == MemberRole.ADMIN)
+                .orElse(false);
+        if (isOrgOwnerOrAdmin) return currentUser;
+
+        throw new ForbiddenException(
+                "Endast systemadministratörer, husägare och organisationens ägare eller admin får hantera lokaler i huset.");
     }
 
     /** Kontrollerar att inloggad användare antingen är den aktuella användaren ELLER systemadmin. */
