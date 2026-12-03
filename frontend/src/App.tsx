@@ -9,12 +9,12 @@ import { CreateOrganizationPage } from "./pages/CreateOrganizationPage";
 import { Routes, Route, BrowserRouter } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
 import { Navbar } from "./components/Navbar";
-import RoomPage from "./pages/RoomPage";
 import { AuthProvider } from "./context/AuthContext";
 import MyBookingsPage from "./pages/MyBookingsPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import SearchAvailableRoomsPage from "./pages/SearchAvailableRoomsPage";
 
 const App = () => {
     const ErrorFallback = ({ error, resetErrorBoundary }: any) => {
@@ -61,10 +61,6 @@ const App = () => {
                                         element={<HousesPage />}
                                     />
                                     <Route
-                                        path="/rooms"
-                                        element={<RoomPage />}
-                                    />
-                                    <Route
                                         path="/create-organization"
                                         element={<CreateOrganizationPage />}
                                     />
@@ -84,6 +80,10 @@ const App = () => {
                                     <Route
                                         path="/bookings"
                                         element={<MyBookingsPage />}
+                                    />
+                                    <Route
+                                        path="/search-rooms"
+                                        element={<SearchAvailableRoomsPage />}
                                     />
                                 </Route>
                             </Routes>

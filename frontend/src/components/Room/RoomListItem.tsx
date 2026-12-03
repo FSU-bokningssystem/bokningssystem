@@ -10,7 +10,7 @@ const RoomListItem = ({
   room: roomData;
 }) => {
   return (
-    <li>
+    <li className="relative group">
       <NavLink
         to={`/houses/${houseId}/${room.roomNumber}`}
         className={({ isActive }) =>
@@ -24,7 +24,22 @@ const RoomListItem = ({
         <DoorOpen className="w-4 h-4 shrink-0" />
         <span className="truncate">{room.name}</span>
       </NavLink>
+
+      {/* Tooltip som visas vid hover om rummets beskrivning finns */}
+      {room.description && (
+        <div
+          role="tooltip"
+          className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity duration-150 
+                     absolute left-0 bottom-full mb-1.5 z-50 w-max max-w-xs 
+                     px-3 py-1.5 bg-gray-900 text-white text-xs rounded-lg shadow-lg pointer-events-none"
+        >
+          {room.description}
+          {/* Pil nedåt mot rumsnamnet */}
+          <div className="absolute left-4 top-full border-4 border-transparent border-t-gray-900" />
+        </div>
+      )}
     </li>
   );
 };
+
 export default RoomListItem;

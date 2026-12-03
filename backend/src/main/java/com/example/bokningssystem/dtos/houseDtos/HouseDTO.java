@@ -1,5 +1,6 @@
 package com.example.bokningssystem.dtos.houseDtos;
 
+import com.example.bokningssystem.dtos.organizationDtos.OrganizationShortDTO;
 import com.example.bokningssystem.dtos.roomDtos.RoomDTO;
 import com.example.bokningssystem.dtos.userDtos.UserShortResponseDTO;
 
@@ -12,7 +13,11 @@ public record HouseDTO(
         String streetNumber,
         String zipCode,
         String city,
+        String state,
+        String country,
         String timeZone,
+        Long organisationId,
+        String organizationName,
         List<RoomDTO> rooms,
         List<UserShortResponseDTO> owners
 ) {}
