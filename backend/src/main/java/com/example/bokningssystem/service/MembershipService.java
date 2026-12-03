@@ -45,9 +45,8 @@ public class MembershipService {
     @Transactional(readOnly = true)
     public List<MembershipResponseDTO> findMembership(long userId) {
         User currentUser = userContextService.getCurrentUser();
-        if (!Objects.equals(userId, currentUser.getId())) {
-            throw new ForbiddenException("Du kan endast se dina egna medlemskap.");
-        }
+
+        // Här ska det finnas kod för att säkerställa vem som får se användarinformation.
 
         return membershipRepository.findAllByUserId(userId).stream()
                 .map(m -> new MembershipResponseDTO(
