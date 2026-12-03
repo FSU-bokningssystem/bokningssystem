@@ -130,21 +130,23 @@ const UserModal = ({ user, onClose, onUserUpdated }: UserModalProps) => {
 
             {/* Footer */}
             <div className="border-t border-gray-100 pt-4 flex justify-between items-center">
-              <button
-                type="button"
-                onClick={() => setIsEditing(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-white bg-[#0058a3] hover:bg-[#004f93] rounded-full transition cursor-pointer"
-              >
-                <Edit className="w-4 h-4" /> Redigera
-              </button>
+              {actorId === user.id && (
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(true)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-white bg-[#0058a3] hover:bg-[#004f93] rounded-full transition cursor-pointer"
+                >
+                  <Edit className="w-4 h-4" /> Redigera
+                </button>
+              )}
 
-              <button
-                onClick={onClose}
-                type="button"
-                className="px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition cursor-pointer"
-              >
-                Stäng
-              </button>
+                <button
+                  onClick={onClose}
+                  type="button"
+                  className="ml-auto px-5 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition cursor-pointer"
+                >
+                  Stäng
+                </button>
             </div>
             <div className="border-t border-gray-100 pt-4 mt-4 flex flex-wrap gap-2 items-center">
               {selectedOrg ? (
