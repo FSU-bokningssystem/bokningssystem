@@ -105,6 +105,14 @@ export const Navbar = () => {
                             )}
                         </div>
                         )}
+                        <button
+                            type="button"
+                            onClick={handleLogout}
+                            className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-gray-700 hover:bg-gray-100 border border-gray-200 transition-colors whitespace-nowrap"
+                        >
+                            <LogOut className="w-3.5 h-3.5 shrink-0" />
+                            Logga ut
+                        </button>
                     </nav>
                 </div>
 
@@ -121,15 +129,6 @@ export const Navbar = () => {
                         </div>
                     )}
                 </div>
-
-                <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-gray-700 hover:bg-gray-100 border border-gray-200 transition-colors whitespace-nowrap"
-                >
-                    <LogOut className="w-3.5 h-3.5 shrink-0" />
-                    Logga ut
-                </button>
 
                 {/* Mobilknapp */}
                 <div className="lg:hidden flex items-center gap-2">
@@ -182,6 +181,7 @@ export const Navbar = () => {
                         );
                     })}
 
+                    {isSystemAdmin && (
                     <div className="border-t border-gray-100 pt-2 mt-2">
                         <span className="block px-4 py-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
                             Systemadmin
@@ -194,6 +194,8 @@ export const Navbar = () => {
                             Lägg till organisation
                         </NavLink>
                     </div>
+                    )}
+                    
                     <button
                         type="button"
                         onClick={() => {
