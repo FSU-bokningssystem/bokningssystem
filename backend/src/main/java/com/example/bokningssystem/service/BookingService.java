@@ -70,7 +70,7 @@ public class BookingService {
                 LocalDateTime start = LocalDateTime.ofInstant(futureBooking.getStartTime(), futureBooking.getRoom().getHouse().getActualTimeZone());
                 LocalDateTime end = LocalDateTime.ofInstant(futureBooking.getEndTime(), futureBooking.getRoom().getHouse().getActualTimeZone());
                 throw new RoomOccupiedException(
-                        "Rum " + requestDTO.roomNumber() + " är bokat " + start + " till " + end + ".");
+                        "Bokning inte skapad, rum " + requestDTO.roomNumber() + " är upptaget " + start + " till " + end + ".");
             }
         }
         addParticipantsToNewBooking(newBooking, requestDTO.participantIds());
@@ -141,7 +141,7 @@ public class BookingService {
                     LocalDateTime start = LocalDateTime.ofInstant(futureBooking.getStartTime(), futureBooking.getRoom().getHouse().getActualTimeZone());
                     LocalDateTime end = LocalDateTime.ofInstant(futureBooking.getEndTime(), futureBooking.getRoom().getHouse().getActualTimeZone());
                     throw new RoomOccupiedException(
-                            "Rum " + oldBooking.getRoom().getRoomNumber() + " är bokat " + start + " till " + end + ".");
+                            "Bokning inte ändrad, rum " + oldBooking.getRoom().getRoomNumber() + " är redan upptaget " + start + " till " + end + ".");
                 }
             }
         }
