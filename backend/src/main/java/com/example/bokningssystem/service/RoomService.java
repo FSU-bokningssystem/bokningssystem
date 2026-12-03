@@ -53,8 +53,7 @@ public class RoomService {
         House house = houseRepository.findById(roomDTO.houseId())
                 .orElseThrow(() -> new HouseNotFoundException("Hittar inte hus med id: " + roomDTO.houseId()));
 
-        userContextService.requireOrgRole(house.getOrganization().getId(), MemberRole.OWNER, MemberRole.ADMIN);
-
+        userContextService.requireHouseManageAccess(house);
         return roomMapper.toResponseDTO(roomRepository.save(roomMapper.fromCreateDTO(roomDTO)));
     }
 
@@ -63,8 +62,7 @@ public class RoomService {
         Room room = roomRepository.findById(id)
                 .orElseThrow(() -> new RoomNotFoundException("Hittar inte lokal med id: " + id));
 
-        userContextService.requireOrgRole(room.getHouse().getOrganization().getId(), MemberRole.OWNER, MemberRole.ADMIN);
-
+        userContextService.requireHouseManageAccess(room.getHouse());
         roomMapper.updateFromDTO(room, updateDTO);
         return roomMapper.toResponseDTO(roomRepository.saveAndFlush(room));
     }
@@ -74,8 +72,7 @@ public class RoomService {
         Room room = roomRepository.findById(id)
                 .orElseThrow(() -> new RoomNotFoundException("Hittar inte lokal med id: " + id));
 
-        userContextService.requireOrgRole(room.getHouse().getOrganization().getId(), MemberRole.OWNER, MemberRole.ADMIN);
-
+        userContextService.requireHouseManageAccess(room.getHouse());
         bookingRepository.deleteByRoomId(id);
         roomRepository.delete(room);
     }

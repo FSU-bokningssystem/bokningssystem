@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Outlet, useParams, Link, useNavigate } from "react-router-dom";
 import RoomListItem from "../components/Room/RoomListItem";
 import RoomModal from "../components/RoomModal";
+import { useCanManageHouse } from "../hooks/useCanManageHouse";
 import type {
     houseWithRoomsData,
     roomCreateData,
@@ -27,6 +28,7 @@ const OneHousePage = () => {
     const navigate = useNavigate();
     const queryClient = useQueryClient();
     const houseIdNbr = houseid ? parseInt(houseid) : null;
+    const canManage = useCanManageHouse(houseIdNbr);
 
     const {
         data: theHouse,
@@ -81,14 +83,19 @@ const OneHousePage = () => {
                     <span>Tillbaka till hus</span>
                 </button>
 
-                <button
-                    type="button"
-                    onClick={() => setOpenModal(true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0058a3] hover:bg-[#004f93] text-white text-sm font-bold rounded-full transition shadow-xs cursor-pointer"
-                >
-                    <Plus className="w-4 h-4" />
-                    <span>Lägg till lokal</span>
-                </button>
+                {canManage && (
+                    <button
+                        type="button"
+                        onClick={() => {
+                            addRoomMutation.reset();
+                            setOpenModal(true);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0058a3] hover:bg-[#004f93] text-white text-sm font-bold rounded-full transition shadow-xs cursor-pointer"
+                    >
+                        <Plus className="w-4 h-4" />
+                        <span>Lägg till lokal</span>
+                    </button>
+                )}
             </div>
 
             {/* Mobilknapp för sidomeny */}
@@ -148,6 +155,7 @@ const OneHousePage = () => {
                 <RoomModal
                     onClose={() => setOpenModal(false)}
                     submitData={handleSubmitRoom}
+                    error={addRoomMutation.error?.message}
                 />
             )}
         </div>
